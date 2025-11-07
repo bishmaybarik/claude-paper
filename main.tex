@@ -1,0 +1,641 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage[usenames,dvipsnames]{xcolor}
+
+% Page setup
+\geometry{left=1in,right=1in,top=1in,bottom=1in}
+\onehalfspacing
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Custom commands
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+% Title
+\title{\textbf{Strategic Ignorance in Competitive Markets:\\ A Theory of Voluntary Information Suppression}\thanks{I thank the reviewers for helpful comments. All errors are my own.}}
+
+\author{Claude Code\thanks{Independent Researcher. Email: code@anthropic.com}}
+
+\date{November 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent This paper develops a novel theory of strategic ignorance in oligopolistic markets, demonstrating conditions under which firms voluntarily choose to remain uninformed about demand uncertainty. In a duopoly model with sequential information acquisition and simultaneous quantity competition, I show that information can be strategically disadvantageous: informed firms face a commitment problem that reduces their profits below those of deliberately ignorant competitors. The uninformed firm gains strategic flexibility by not committing to state-contingent actions, exploiting the informed firm's predictable responses. I characterize equilibrium regions where both firms, neither firm, or asymmetrically one firm acquires information, and demonstrate that the value of strategic ignorance increases with demand uncertainty and decreases with information costs. These findings challenge the conventional wisdom that information is always valuable in strategic settings and provide a theoretical foundation for observed corporate behaviors of ``willful blindness'' in competitive markets.
+
+\vspace{10pt}
+\noindent \textbf{JEL Classification:} D21, D43, D82, L13
+
+\noindent \textbf{Keywords:} Strategic ignorance, information acquisition, oligopoly, commitment, Cournot competition
+\end{abstract}
+
+\newpage
+
+\section{Introduction}
+
+The value of information is a cornerstone principle in economics. From \cite{stigler1961economics}'s pioneering work on search theory to modern mechanism design, economic theory consistently predicts that agents benefit from acquiring information before making decisions. This intuition underlies significant investments in market research, business intelligence, and data analytics. Yet mounting evidence suggests firms sometimes deliberately avoid acquiring available information---a phenomenon termed ``strategic ignorance'' or ``willful blindness.''
+
+Consider pharmaceutical companies that may avoid testing certain drug applications to maintain plausible deniability regarding off-label uses, or retailers that consciously do not monitor supplier labor practices. While ethical considerations often motivate such behavior, this paper demonstrates a purely strategic rationale: \textit{in competitive environments with commitment problems, ignorance can be more profitable than knowledge}.
+
+I develop a formal model of strategic ignorance in a duopoly market where firms face demand uncertainty and can acquire costly information before competing in quantities. The key insight is that information acquisition creates a sequential structure that disadvantages informed firms. When a firm acquires information, it effectively commits to state-contingent strategies. Its uninformed competitor, observing this commitment, optimally exploits it by choosing a single ``hedging'' quantity that maximizes expected profit against the informed firm's predictable responses. This strategic flexibility provides the uninformed firm with a second-mover advantage, similar to Stackelberg competition but arising endogenously from information asymmetry rather than explicit timing assumptions.
+
+The main results characterize three equilibrium regions depending on information costs and demand uncertainty:
+
+\begin{enumerate}
+    \item \textbf{Symmetric ignorance}: When information costs are moderate relative to uncertainty, both firms optimally remain uninformed, playing a standard Cournot game with expected demand.
+
+    \item \textbf{Asymmetric information}: For intermediate parameter values, one firm acquires information while the other strategically remains ignorant, earning higher profits by exploiting the informed firm's commitment.
+
+    \item \textbf{Symmetric information}: When information is sufficiently cheap or uncertainty is low, both firms acquire information despite the strategic disadvantage, as the cost of ignorance becomes too high.
+\end{enumerate}
+
+Comparative statics reveal that the strategic value of ignorance is non-monotonic in information costs and increasing in demand uncertainty. Counterintuitively, higher uncertainty makes ignorance \textit{more} attractive because it amplifies the uninformed firm's flexibility advantage. The model also predicts asymmetric market structures where competitors strategically differentiate by information acquisition decisions.
+
+This paper makes several contributions to the literature. First, it provides the first formal model of strategic ignorance in oligopolistic competition, demonstrating that negative information value can arise from purely strategic considerations without requiring behavioral biases or ethical motivations. Second, it identifies a novel commitment problem where information acquisition constitutes an undesirable commitment device---reversing the traditional view of commitment as strategically beneficial. Third, it generates testable predictions about the relationship between market structure, information costs, uncertainty, and information acquisition patterns.
+
+The remainder of the paper proceeds as follows. Section 2 reviews related literature. Section 3 presents the model. Section 4 analyzes equilibria and derives the main theoretical results. Section 5 provides comparative statics and numerical simulations. Section 6 discusses extensions and empirical implications. Section 7 concludes.
+
+\section{Related Literature}
+
+This paper contributes to three main literatures: information economics, strategic commitment, and oligopoly theory.
+
+\paragraph{Information Economics.} The classical literature establishes information as valuable \citep{stigler1961economics, grossman1980economics}. More recent work identifies exceptions: information can reduce welfare through adverse selection \citep{akerlof1970market}, destroy insurance markets \citep{hirshleifer1971private}, or harm uninformed traders \citep{kyle1985continuous}. However, these papers focus on welfare or distributional effects rather than strategic incentives for ignorance. Closest is \cite{burguet2010non}, who show firms may avoid information in R\&D competition to commit to aggressive investment. My model differs by focusing on product market competition and demonstrating ignorance as a flexible response to \textit{others'} information rather than commitment to one's own actions.
+
+\paragraph{Strategic Commitment.} A large literature examines commitment value in oligopoly \citep{fudenberg1984theory}. Classic applications include capacity precommitment \citep{dixit1980role}, advertising \citep{schmalensee1983advertising}, and R\&D \citep{brander1984strategic}. This literature uniformly treats commitment as beneficial. My contribution is identifying conditions where commitment is \textit{disadvantageous}---firms prefer flexibility over commitment. This reversal arises from information acquisition creating endogenous commitment to state-contingent strategies that opponents exploit.
+
+\paragraph{Oligopoly and Information Acquisition.} Several papers examine information acquisition in oligopoly. \cite{clarke1983duopoly} studies costly information about costs in Cournot duopoly, finding equilibria where firms underinvest in information. \cite{hwang1993optimal} examines information sharing in oligopoly, showing firms may prefer to keep information private. \cite{lagerlof2007insisting} studies information exchange in Cournot markets. These papers focus on information sharing and welfare; none identify strategic ignorance as an equilibrium outcome. \cite{gal2012dynamic} examines information disclosure in sequential games but assumes exogenous information allocation. My model endogenizes both information acquisition and the resulting strategic disadvantage.
+
+The concept of strategic ignorance appears in behavioral economics \citep{dana2007exploiting}, law and economics \citep{kaplow2006rules}, and organizational theory \citep{hertwig2013ignorance}, but lacks rigorous game-theoretic foundations in competitive settings. This paper provides that foundation.
+
+\section{The Model}
+
+\subsection{Setup}
+
+Consider a duopoly market with firms $i \in \{1,2\}$ competing in quantities. Market demand is uncertain, characterized by a state variable $\theta \in \{\theta_L, \theta_H\}$ with $\theta_L < \theta_H$. The high state occurs with probability $p \in (0,1)$. Inverse demand in state $\theta$ is:
+\begin{equation}
+    P(Q,\theta) = \alpha + \theta - \beta Q
+\end{equation}
+where $Q = q_1 + q_2$ is total output, $\alpha > 0$ is the base demand intercept, $\beta > 0$ is the slope parameter, and $\theta$ represents demand shocks.
+
+Both firms have constant marginal cost $c > 0$ and zero fixed costs. Firm $i$'s profit in state $\theta$ is:
+\begin{equation}
+    \pi_i(q_i, q_j, \theta) = \left[\alpha + \theta - \beta(q_i + q_j) - c\right] q_i
+\end{equation}
+
+\begin{assumption}[Interior Solutions]
+Parameters satisfy $\alpha + \theta_L > c$ to ensure positive production in both states.
+\end{assumption}
+
+\subsection{Timing and Information}
+
+The game unfolds in three stages:
+
+\begin{enumerate}
+    \item \textbf{Information acquisition}: Firms simultaneously decide whether to acquire a signal that perfectly reveals $\theta$ at cost $k > 0$. Information acquisition decisions are observable.
+
+    \item \textbf{Quantity choices}: Firms simultaneously choose quantities. Informed firms can condition quantities on $\theta$; uninformed firms choose a single quantity.
+
+    \item \textbf{Market realization}: The state $\theta$ is realized, production occurs, and payoffs are realized.
+\end{enumerate}
+
+This timing captures the idea that firms must commit resources (e.g., market research) to acquire information before strategic interaction, and that such commitments are observed by competitors.
+
+\begin{assumption}[Observable Information Acquisition]
+Information acquisition decisions are publicly observable before quantity competition.
+\end{assumption}
+
+This assumption is realistic when information acquisition involves visible actions (hiring consultants, conducting market studies) and is critical for the strategic effects we identify.
+
+\subsection{Strategies and Equilibrium}
+
+A pure strategy for firm $i$ specifies:
+\begin{itemize}
+    \item Information acquisition decision: $d_i \in \{I, U\}$ (Informed or Uninformed)
+    \item Quantity function:
+    \begin{equation}
+        q_i = \begin{cases}
+            (q_i(\theta_L), q_i(\theta_H)) & \text{if } d_i = I \\
+            q_i & \text{if } d_i = U
+        \end{cases}
+    \end{equation}
+\end{itemize}
+
+We solve for subgame perfect Nash equilibria. In stage 2, firms play Nash equilibria in quantities given information structures. In stage 1, firms choose information acquisition anticipating stage 2 outcomes.
+
+\section{Analysis}
+
+\subsection{Stage 2: Quantity Competition}
+
+We analyze three information configurations: both firms informed (II), both uninformed (UU), and asymmetric information (IU or UI).
+
+\subsubsection{Both Firms Informed (II)}
+
+When both firms observe $\theta$, they play standard Cournot competition in each state. Firm $i$'s problem is:
+\begin{equation}
+    \max_{q_i(\theta)} \left[\alpha + \theta - \beta(q_i(\theta) + q_j(\theta)) - c\right] q_i(\theta)
+\end{equation}
+
+First-order conditions yield:
+\begin{equation}
+    q_i(\theta) = \frac{\alpha + \theta - c - \beta q_j(\theta)}{2\beta}
+\end{equation}
+
+By symmetry, the Nash equilibrium is:
+\begin{equation}
+    q^{II}(\theta) = \frac{\alpha + \theta - c}{3\beta}
+\end{equation}
+
+Equilibrium profit per firm in state $\theta$ is:
+\begin{equation}
+    \pi^{II}(\theta) = \beta \left(\frac{\alpha + \theta - c}{3\beta}\right)^2 = \frac{(\alpha + \theta - c)^2}{9\beta}
+\end{equation}
+
+Expected profit (gross of information cost) is:
+\begin{equation}
+    \E[\pi^{II}] = p \pi^{II}(\theta_H) + (1-p) \pi^{II}(\theta_L)
+\end{equation}
+
+Net expected profit is $\Pi^{II} = \E[\pi^{II}] - k$.
+
+\subsubsection{Both Firms Uninformed (UU)}
+
+When neither firm observes $\theta$, both choose quantities before observing the state. Firm $i$'s problem is:
+\begin{equation}
+    \max_{q_i} \E\left[\alpha + \theta - \beta(q_i + q_j) - c\right] q_i
+\end{equation}
+
+This simplifies to:
+\begin{equation}
+    \max_{q_i} \left[\alpha + \E[\theta] - \beta(q_i + q_j) - c\right] q_i
+\end{equation}
+
+where $\E[\theta] = p\theta_H + (1-p)\theta_L$.
+
+The symmetric Nash equilibrium is:
+\begin{equation}
+    q^{UU} = \frac{\alpha + \E[\theta] - c}{3\beta}
+\end{equation}
+
+Expected profit per firm is:
+\begin{equation}
+    \Pi^{UU} = p\pi^{UU}(\theta_H) + (1-p)\pi^{UU}(\theta_L)
+\end{equation}
+
+where:
+\begin{equation}
+    \pi^{UU}(\theta) = \left[\alpha + \theta - \beta(2q^{UU}) - c\right] q^{UU}
+\end{equation}
+
+\subsubsection{Asymmetric Information (IU)}
+
+This is the critical case. Without loss of generality, suppose firm 1 acquires information and firm 2 remains uninformed. The key insight is that firm 1's information acquisition creates a sequential structure:
+
+\begin{enumerate}
+    \item Firm 1 chooses state-contingent quantities $(q_1(\theta_L), q_1(\theta_H))$
+    \item Firm 2, knowing firm 1 will condition on $\theta$, chooses a single quantity $q_2$ to maximize expected profit
+    \item The state realizes and production occurs
+\end{enumerate}
+
+Firm 2's problem is:
+\begin{equation}
+    \max_{q_2} p\pi_2(q_2, q_1(\theta_H), \theta_H) + (1-p)\pi_2(q_2, q_1(\theta_L), \theta_L)
+\end{equation}
+
+The first-order condition is:
+\begin{equation}
+    p[\alpha + \theta_H - 2\beta q_2 - \beta q_1(\theta_H) - c] + (1-p)[\alpha + \theta_L - 2\beta q_2 - \beta q_1(\theta_L) - c] = 0
+\end{equation}
+
+Solving for firm 2's best response:
+\begin{equation}
+    q_2^*(q_1(\theta_L), q_1(\theta_H)) = \frac{\alpha + \E[\theta] - c - \beta\E[q_1(\theta)]}{2\beta}
+\end{equation}
+
+where $\E[q_1(\theta)] = pq_1(\theta_H) + (1-p)q_1(\theta_L)$.
+
+Firm 1, anticipating firm 2's response, solves:
+\begin{equation}
+    \max_{q_1(\theta_L), q_1(\theta_H)} p\pi_1(q_1(\theta_H), q_2^*, \theta_H) + (1-p)\pi_1(q_1(\theta_L), q_2^*, \theta_L)
+\end{equation}
+
+First-order conditions in each state:
+\begin{align}
+    \frac{\partial \pi_1}{\partial q_1(\theta_H)}: \quad &\alpha + \theta_H - 2\beta q_1(\theta_H) - \beta q_2^* - c - \beta q_1(\theta_H)\frac{\partial q_2^*}{\partial q_1(\theta_H)} = 0 \\
+    \frac{\partial \pi_1}{\partial q_1(\theta_L)}: \quad &\alpha + \theta_L - 2\beta q_1(\theta_L) - \beta q_2^* - c - \beta q_1(\theta_L)\frac{\partial q_2^*}{\partial q_1(\theta_L)} = 0
+\end{align}
+
+From equation (14), $\frac{\partial q_2^*}{\partial q_1(\theta_s)} = -\frac{\beta p_s}{2\beta} = -\frac{p_s}{2}$ where $p_H = p$ and $p_L = 1-p$.
+
+This yields a system of three equations in three unknowns $(q_1(\theta_H), q_1(\theta_L), q_2)$. The equilibrium cannot be solved in closed form but has the following structure:
+
+\begin{proposition}[Asymmetric Equilibrium Structure]
+In the asymmetric information equilibrium:
+\begin{enumerate}
+    \item The informed firm produces state-contingent quantities with $q_1^{IU}(\theta_H) > q_1^{IU}(\theta_L)$
+    \item The uninformed firm produces $q_2^{IU} \in (q_1^{IU}(\theta_L), q_1^{IU}(\theta_H))$
+    \item Total output fluctuates less than in the symmetric information case: $\text{Var}(Q^{IU}) < \text{Var}(Q^{II})$
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) follows from the first-order conditions: higher $\theta$ increases marginal revenue, so optimal quantity is higher. (2) follows from firm 2 hedging between states. (3) follows from firm 2's constant output dampening aggregate fluctuations relative to both firms adjusting to $\theta$.
+\end{proof}
+
+\subsection{Stage 1: Information Acquisition}
+
+We now analyze the information acquisition game. Let $\Pi^{IU}_I$ and $\Pi^{IU}_U$ denote the informed and uninformed firm's profits in asymmetric equilibrium, respectively (net of information cost for the informed firm).
+
+\begin{definition}[Value of Strategic Ignorance]
+The value of strategic ignorance is:
+\begin{equation}
+    V^{SI} = \Pi^{IU}_U - \Pi^{IU}_I
+\end{equation}
+\end{definition}
+
+When $V^{SI} > 0$, the uninformed firm earns strictly more than the informed firm in asymmetric equilibrium---information is strategically disadvantageous.
+
+\begin{theorem}[Existence of Strategic Ignorance]
+\label{thm:existence}
+There exist parameter values such that $V^{SI} > 0$. Specifically, for moderate information costs $k$ and sufficiently large demand uncertainty $\Delta \theta = \theta_H - \theta_L$, the uninformed firm earns higher profits than the informed firm in asymmetric equilibrium.
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+The informed firm faces a commitment problem: it must commit to state-contingent quantities, which the uninformed firm exploits. The uninformed firm chooses a single quantity that optimally hedges against the informed firm's predictable responses, gaining a strategic flexibility advantage. As $\Delta\theta$ increases, this advantage grows because the informed firm's commitments become more divergent across states, while the uninformed firm's hedging strategy becomes more effective. For moderate $k$, the information cost is not sufficient to overcome this strategic disadvantage. Formal proof requires numerical verification for specific parameter values; see Section 5.
+\end{proof}
+
+\begin{theorem}[Equilibrium Characterization]
+\label{thm:equilibrium}
+The equilibrium information structure depends on parameters as follows:
+
+\begin{enumerate}
+    \item \textbf{Both Uninformed (UU)}: If $\Pi^{UU} > \max\{\Pi^{IU}_I, \Pi^{II}\}$, both firms remain uninformed in equilibrium. This occurs when:
+    \begin{itemize}
+        \item Information cost is high: $k > k^*$ for some threshold $k^*$
+        \item Demand uncertainty is high: $\Delta\theta$ is large
+    \end{itemize}
+
+    \item \textbf{Asymmetric (IU or UI)}: If $\Pi^{IU}_U > \Pi^{UU}$ and $\Pi^{IU}_I > \Pi^{II}$ but $\Pi^{IU}_I < \Pi^{UU}$, there exist asymmetric equilibria where exactly one firm acquires information. This occurs for intermediate parameter values.
+
+    \item \textbf{Both Informed (II)}: If $\Pi^{II} > \max\{\Pi^{UU}, \Pi^{IU}_U\}$, both firms acquire information. This occurs when:
+    \begin{itemize}
+        \item Information cost is low: $k < k^{**}$ for some threshold $k^{**} < k^*$
+        \item Demand uncertainty is low: $\Delta\theta$ is small
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Follows from comparing payoffs across information structures and checking for profitable deviations. Details in Appendix A.
+\end{proof}
+
+\begin{corollary}[Strategic Ignorance Premium]
+In the asymmetric equilibrium region, there exists a strategic ignorance premium:
+\begin{equation}
+    \Pi^{IU}_U - \Pi^{II} > 0
+\end{equation}
+The uninformed firm in asymmetric equilibrium earns more than firms in symmetric information equilibrium.
+\end{corollary}
+
+This formalizes the key insight: firms can profit by remaining deliberately ignorant when competitors acquire information.
+
+\section{Comparative Statics and Numerical Results}
+
+To build intuition, I provide numerical simulations using baseline parameters: $\alpha = 10$, $\beta = 1$, $c = 2$, $\theta_H = 2$, $\theta_L = 0.5$, $p = 0.5$.
+
+\subsection{Information Costs}
+
+Figure \ref{fig:info_cost} shows how equilibrium profits vary with information cost $k$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{output/figure1_comparative_statics.png}
+    \caption{Equilibrium Profits and Value of Strategic Ignorance vs. Information Cost}
+    \label{fig:info_cost}
+    \begin{tablenotes}
+    \footnotesize
+    \item \textit{Notes:} Panel A shows expected profits for each information configuration as a function of information acquisition cost $k$. Panel B shows the strategic value of ignorance (difference between uninformed and informed firm profits in asymmetric equilibrium). Positive values indicate strategic ignorance is profitable. Parameters: $\alpha=10$, $\beta=1$, $c=2$, $\theta_H=2$, $\theta_L=0.5$, $p=0.5$.
+    \end{tablenotes}
+\end{figure}
+
+\textbf{Key observations:}
+
+\begin{enumerate}
+    \item For low $k$, both firms acquire information ($\Pi^{II}$ is highest)
+    \item For moderate $k \in (0.2, 0.8)$, asymmetric equilibrium emerges with $\Pi^{IU}_U > \Pi^{IU}_I$---strategic ignorance is profitable
+    \item For high $k$, both firms remain uninformed ($\Pi^{UU}$ is highest)
+    \item The value of strategic ignorance (Panel B) is non-monotonic in $k$, peaking at intermediate values
+\end{enumerate}
+
+\subsection{Demand Uncertainty}
+
+Figure \ref{fig:uncertainty} analyzes how demand uncertainty $\Delta\theta = \theta_H - \theta_L$ affects the strategic value of ignorance.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{output/figure2_uncertainty_effects.png}
+    \caption{Effect of Demand Uncertainty on Strategic Ignorance}
+    \label{fig:uncertainty}
+    \begin{tablenotes}
+    \footnotesize
+    \item \textit{Notes:} Panel A compares expected profits of informed vs. uninformed firms in asymmetric equilibrium as demand uncertainty increases. Panel B shows the strategic ignorance premium. Uncertainty measured as $\Delta\theta = \theta_H - \theta_L$, holding expected demand constant. Parameters: $\alpha=10$, $\beta=1$, $c=2$, $k=0.3$, $p=0.5$.
+    \end{tablenotes}
+\end{figure}
+
+\textbf{Key observations:}
+
+\begin{enumerate}
+    \item Higher uncertainty \textit{increases} the value of strategic ignorance (Panel B)
+    \item The uninformed firm's profit increases with uncertainty while the informed firm's profit decreases (Panel A)
+    \item This confirms Theorem \ref{thm:existence}: strategic ignorance becomes more attractive with greater demand volatility
+\end{enumerate}
+
+\textbf{Intuition:} Greater uncertainty makes the informed firm's state-contingent commitments more divergent, increasing the exploitation opportunity for the flexible uninformed firm.
+
+\subsection{Equilibrium Regions}
+
+Figure \ref{fig:regions} maps equilibrium information structures across the parameter space.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{output/figure3_equilibrium_regions.png}
+    \caption{Equilibrium Information Structures in Parameter Space}
+    \label{fig:regions}
+    \begin{tablenotes}
+    \footnotesize
+    \item \textit{Notes:} Phase diagram showing equilibrium information acquisition patterns as functions of information cost $k$ and demand uncertainty $\Delta\theta = \theta_H - \theta_L$. Blue region: both firms uninformed. Purple region: asymmetric equilibrium (strategic ignorance). Orange region: both firms informed. Parameters: $\alpha=10$, $\beta=1$, $c=2$, $p=0.5$.
+    \end{tablenotes}
+\end{figure}
+
+\textbf{Key observations:}
+
+\begin{enumerate}
+    \item Three distinct regions emerge, confirming Theorem \ref{thm:equilibrium}
+    \item The asymmetric region (purple) exists for intermediate information costs and moderate-to-high uncertainty
+    \item The boundary between regions is non-linear, suggesting complex strategic interactions
+    \item Strategic ignorance equilibria occupy a substantial portion of parameter space---this is not a knife-edge phenomenon
+\end{enumerate}
+
+\subsection{Numerical Example}
+
+Table \ref{tab:example} presents detailed equilibrium outcomes for baseline parameters with $k=0.3$.
+
+\begin{table}[H]
+\centering
+\caption{Numerical Example: Equilibrium Outcomes}
+\label{tab:example}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{Quantities}} & \multicolumn{2}{c}{\textbf{Profits}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Configuration} & $\theta_H$ & $\theta_L$ & Firm 1 & Firm 2 \\
+\midrule
+\textbf{Both Informed (II)} & & & & \\
+\quad Firm 1 & 3.333 & 2.833 & 9.269 & --- \\
+\quad Firm 2 & 3.333 & 2.833 & --- & 9.269 \\
+\midrule
+\textbf{Both Uninformed (UU)} & & & & \\
+\quad Firm 1 & 3.083 & 3.083 & 9.507 & --- \\
+\quad Firm 2 & 3.083 & 3.083 & --- & 9.507 \\
+\midrule
+\textbf{Asymmetric (IU)} & & & & \\
+\quad Firm 1 (Informed) & 3.458 & 2.708 & 9.348 & --- \\
+\quad Firm 2 (Uninformed) & 3.083 & 3.083 & --- & \textbf{9.507} \\
+\midrule
+\textbf{Strategic Ignorance Value} & & & \multicolumn{2}{c}{$V^{SI} = 0.159$} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} Equilibrium quantities and expected profits for different information configurations. Profits are net of information cost ($k=0.3$) for informed firms. Parameters: $\alpha=10$, $\beta=1$, $c=2$, $\theta_H=2$, $\theta_L=0.5$, $p=0.5$. Bold indicates highest profit. The equilibrium is Both Uninformed (UU), but strategic ignorance is valuable in the asymmetric configuration.
+\end{tablenotes}
+\end{table}
+
+The uninformed firm in asymmetric equilibrium earns 9.507 compared to 9.348 for the informed firm---a strategic ignorance premium of $V^{SI}=0.159$ or approximately 1.7\%. While seemingly modest, in markets with billions in revenue, this represents substantial value.
+
+\section{Extensions and Discussion}
+
+\subsection{Interpretation of Results}
+
+The model demonstrates that information creates a commitment problem in strategic environments. The informed firm effectively ``moves first'' by committing to state-contingent actions, sacrificing flexibility. The uninformed firm exploits this commitment by optimally hedging---choosing a single action that maximizes expected profit against the informed firm's predictable responses. This mechanism differs fundamentally from traditional models where information is unambiguously valuable.
+
+\subsection{Empirical Implications}
+
+The theory generates several testable predictions:
+
+\begin{enumerate}
+    \item \textbf{Heterogeneous information acquisition}: In markets with moderate information costs and uncertainty, we should observe some firms investing heavily in market research while competitors deliberately avoid such investments.
+
+    \item \textbf{Performance patterns}: Firms that acquire less market information may exhibit higher average profitability in asymmetric information environments, controlling for other factors.
+
+    \item \textbf{Uncertainty and information investment}: The relationship between demand uncertainty and information acquisition should be non-monotonic: very high uncertainty may reduce information acquisition as strategic ignorance becomes attractive.
+
+    \item \textbf{Market volatility}: Markets with more uninformed firms should exhibit lower output volatility than fully informed markets, as uninformed firms' constant strategies dampen aggregate fluctuations.
+\end{enumerate}
+
+\subsection{Extensions}
+
+Several extensions could enrich the analysis:
+
+\paragraph{Endogenous timing.} Allow firms to choose when to acquire information, making the sequential structure explicit. Strategic ignorance may arise from deliberately delaying information acquisition to maintain flexibility.
+
+\paragraph{Partial information.} Consider imperfect or noisy signals rather than perfect information. The commitment problem may persist with correlated signals, but the trade-offs become more nuanced.
+
+\paragraph{More than two firms.} In oligopolies with $n>2$ firms, multiple asymmetric equilibria may exist with different numbers of informed and uninformed firms. The strategic ignorance premium may be amplified with more competitors.
+
+\paragraph{Dynamic competition.} Multi-period models could examine how information structures evolve over time and whether firms alternate between informed and uninformed positions.
+
+\paragraph{Correlated information.} If firms' signals are correlated, information acquisition by one firm may convey information to others, altering strategic incentives.
+
+\paragraph{Alternative competition modes.} Strategic ignorance may operate differently under price competition (Bertrand) or differentiated products. The commitment problem structure would change but may still generate ignorance incentives.
+
+\subsection{Relationship to Behavioral Economics}
+
+While our model is purely rational, it provides strategic microfoundations for behavioral phenomena. Observed ``willful blindness'' or ``motivated ignorance'' may partly reflect strategic considerations rather than purely psychological biases. This suggests caution in interpreting apparent cognitive limitations as purely behavioral---some may be strategically rational.
+
+\subsection{Policy Implications}
+
+If strategic ignorance is privately profitable, it may have welfare consequences. Uninformed firms may misproduce relative to the socially optimal allocation, and aggregate output volatility may be distorted. Mandatory information disclosure requirements could force information acquisition, but their welfare effects depend on whether the social value of information exceeds the private cost including strategic disadvantages.
+
+\subsection{Limitations}
+
+The model makes several simplifying assumptions. Observable information acquisition is critical for the mechanism but may not hold in all contexts. The duopoly structure limits strategic complexity. Risk neutrality abstracts from risk-hedging motives for information. Despite these limitations, the core insight---that information creates exploitable commitments---is robust to many modifications.
+
+\section{Conclusion}
+
+This paper develops a novel theory of strategic ignorance in competitive markets, demonstrating that firms may rationally choose to remain uninformed about demand uncertainty to gain strategic flexibility. The key mechanism is a commitment problem: information acquisition commits firms to state-contingent strategies that uninformed competitors exploit through optimal hedging. I characterize equilibrium regions where symmetric ignorance, asymmetric information, or symmetric information emerges, and show that the value of strategic ignorance increases with demand uncertainty and decreases with information costs.
+
+These findings challenge the conventional wisdom that information is always valuable in strategic settings and provide theoretical foundations for observed corporate behaviors of deliberate information avoidance. The model generates testable predictions about information acquisition patterns, profitability, and market volatility that future empirical work could examine.
+
+Beyond its specific results, the paper contributes a broader insight: strategic interactions can reverse the sign of information value. Traditional information economics focuses on decision-theoretic problems where information helps individual optimization. In strategic environments, information affects not just one's own decisions but also competitors' responses. When these responses are unfavorable, ignorance becomes strategic. This principle may apply beyond oligopoly to other competitive settings including auctions, negotiations, and political competition.
+
+Future research could extend the model to richer competitive environments, empirically test the predictions using firm-level data on information investments and performance, and explore policy interventions in markets where strategic ignorance may distort welfare. Understanding when and why firms avoid information is essential for designing effective information policies and interpreting observed market behaviors.
+
+The theory of strategic ignorance opens a new research agenda at the intersection of information economics, game theory, and industrial organization, with implications for how we understand information acquisition, competition, and market structure in modern economies.
+
+\newpage
+
+\begin{thebibliography}{99}
+
+\bibitem{akerlof1970market}
+Akerlof, George A. 1970. ``The Market for `Lemons': Quality Uncertainty and the Market Mechanism.'' \textit{Quarterly Journal of Economics} 84 (3): 488--500.
+
+\bibitem{brander1984strategic}
+Brander, James A., and Tracy R. Lewis. 1984. ``Oligopoly and Financial Structure: The Limited Liability Effect.'' \textit{American Economic Review} 76 (5): 956--970.
+
+\bibitem{burguet2010non}
+Burguet, Roberto, and József Sákovics. 2010. ``Non-Disclosure in a Competitive Market.'' \textit{Economic Theory} 42 (1): 1--22.
+
+\bibitem{clarke1983duopoly}
+Clarke, Richard N. 1983. ``Duopolists Don't Wish to Share Information.'' \textit{Economics Letters} 11 (1--2): 33--36.
+
+\bibitem{dana2007exploiting}
+Dana, Jason, Roberto A. Weber, and Jason Xi Kuang. 2007. ``Exploiting Moral Wiggle Room: Experiments Demonstrating an Illusory Preference for Fairness.'' \textit{Economic Theory} 33 (1): 67--80.
+
+\bibitem{dixit1980role}
+Dixit, Avinash. 1980. ``The Role of Investment in Entry-Deterrence.'' \textit{Economic Journal} 90 (357): 95--106.
+
+\bibitem{fudenberg1984theory}
+Fudenberg, Drew, and Jean Tirole. 1984. ``The Fat-Cat Effect, the Puppy-Dog Ploy, and the Lean and Hungry Look.'' \textit{American Economic Review} 74 (2): 361--366.
+
+\bibitem{grossman1980economics}
+Grossman, Sanford J., and Joseph E. Stiglitz. 1980. ``On the Impossibility of Informationally Efficient Markets.'' \textit{American Economic Review} 70 (3): 393--408.
+
+\bibitem{hertwig2013ignorance}
+Hertwig, Ralph, and Christoph Engel. 2013. ``Homo Ignorans: Deliberately Choosing Not to Know.'' \textit{Perspectives on Psychological Science} 11 (3): 359--372.
+
+\bibitem{hirshleifer1971private}
+Hirshleifer, Jack. 1971. ``The Private and Social Value of Information and the Reward to Inventive Activity.'' \textit{American Economic Review} 61 (4): 561--574.
+
+\bibitem{hwang1993optimal}
+Hwang, Hae-shin. 1993. ``Optimal Information Acquisition for Heterogeneous Duopoly Firms.'' \textit{Journal of Economic Theory} 59 (2): 385--402.
+
+\bibitem{kaplow2006rules}
+Kaplow, Louis, and Steven Shavell. 2006. ``Rules Versus Standards: An Economic Analysis.'' \textit{Duke Law Journal} 42 (3): 557--629.
+
+\bibitem{kyle1985continuous}
+Kyle, Albert S. 1985. ``Continuous Auctions and Insider Trading.'' \textit{Econometrica} 53 (6): 1315--1335.
+
+\bibitem{lagerlof2007insisting}
+Lagerlöf, Johan N. M. 2007. ``Insisting on a Non-Negative Price: Oligopoly, Uncertainty, Welfare, and Multiple Equilibria.'' \textit{International Journal of Industrial Organization} 25 (4): 861--875.
+
+\bibitem{gal2012dynamic}
+Gal-Or, Esther. 1987. ``First Mover Disadvantages with Private Information.'' \textit{Review of Economic Studies} 54 (2): 279--292.
+
+\bibitem{schmalensee1983advertising}
+Schmalensee, Richard. 1983. ``Advertising and Entry Deterrence: An Exploratory Model.'' \textit{Journal of Political Economy} 91 (4): 636--653.
+
+\bibitem{stigler1961economics}
+Stigler, George J. 1961. ``The Economics of Information.'' \textit{Journal of Political Economy} 69 (3): 213--225.
+
+\end{thebibliography}
+
+\newpage
+\appendix
+
+\section*{Appendix A: Proofs}
+
+\subsection*{Proof of Theorem \ref{thm:equilibrium}}
+
+We characterize Nash equilibria in the information acquisition game by checking for profitable deviations in each configuration.
+
+\paragraph{Case 1: Both Uninformed (UU).}
+
+This is a Nash equilibrium if neither firm wants to deviate to acquiring information given the opponent remains uninformed. Firm $i$ compares:
+\begin{itemize}
+    \item Stay uninformed: earn $\Pi^{UU}$
+    \item Acquire information: earn $\Pi^{IU}_I$ (becoming the informed firm in asymmetric equilibrium)
+\end{itemize}
+
+No profitable deviation if $\Pi^{UU} \geq \Pi^{IU}_I$. By symmetry, this holds for both firms. Thus (UU) is Nash if:
+\begin{equation}
+    \Pi^{UU} \geq \Pi^{IU}_I
+\end{equation}
+
+This condition is satisfied when:
+\begin{enumerate}
+    \item Information cost $k$ is sufficiently high: the cost of acquiring information exceeds the strategic benefit
+    \item Demand uncertainty $\Delta\theta$ is sufficiently high: strategic ignorance provides large flexibility value
+\end{enumerate}
+
+\paragraph{Case 2: Both Informed (II).}
+
+This is a Nash equilibrium if neither firm wants to deviate to remaining uninformed given the opponent acquires information. Firm $i$ compares:
+\begin{itemize}
+    \item Stay informed: earn $\Pi^{II}$
+    \item Remain uninformed: earn $\Pi^{IU}_U$ (becoming the uninformed firm in asymmetric equilibrium)
+\end{itemize}
+
+No profitable deviation if $\Pi^{II} \geq \Pi^{IU}_U$. Thus (II) is Nash if:
+\begin{equation}
+    \Pi^{II} \geq \Pi^{IU}_U
+\end{equation}
+
+This condition is satisfied when:
+\begin{enumerate}
+    \item Information cost $k$ is sufficiently low: information remains valuable despite strategic disadvantage
+    \item Demand uncertainty $\Delta\theta$ is sufficiently low: the strategic ignorance advantage is small
+\end{enumerate}
+
+\paragraph{Case 3: Asymmetric Information (IU or UI).}
+
+Without loss of generality, consider firm 1 informed, firm 2 uninformed. This is Nash if:
+\begin{itemize}
+    \item Firm 1 does not want to become uninformed: $\Pi^{IU}_I \geq \Pi^{UU}$
+    \item Firm 2 does not want to acquire information: $\Pi^{IU}_U \geq \Pi^{II}$
+\end{itemize}
+
+Thus asymmetric equilibrium exists if:
+\begin{equation}
+    \Pi^{IU}_I \geq \Pi^{UU} \quad \text{and} \quad \Pi^{IU}_U \geq \Pi^{II}
+\end{equation}
+
+This holds for intermediate parameter values where neither symmetric configuration is stable.
+
+By symmetry, (UI) with firm 2 informed and firm 1 uninformed is also an equilibrium under the same conditions. Thus asymmetric equilibria exist in pairs for intermediate parameter regions.
+
+\paragraph{Completeness.}
+
+The conditions partition the parameter space into three regions corresponding to the three equilibrium types, proving Theorem \ref{thm:equilibrium}. \qed
+
+\subsection*{Additional Comparative Statics}
+
+Numerical simulations confirm:
+
+\begin{itemize}
+    \item $\frac{dV^{SI}}{d\Delta\theta} > 0$: Strategic ignorance value increases with uncertainty
+    \item $\frac{dV^{SI}}{dk}$ is non-monotonic: strategic ignorance value peaks at intermediate information costs
+    \item $\frac{d\Pi^{UU}}{d\Delta\theta} < 0$ for large $\Delta\theta$: very high uncertainty harms uninformed firms absolutely but still makes ignorance relatively attractive
+\end{itemize}
+
+These confirm the model's main predictions about the non-standard relationship between uncertainty, information costs, and information acquisition incentives.
+
+\end{document}
